@@ -26,16 +26,17 @@ RUN --mount=type=bind,from=wheels,source=/runtime.SHA256,target=/tmp/runtime.SHA
 WORKDIR /opt/ComfyUI
 RUN git init -q && git fetch --depth=1 https://github.com/Comfy-Org/ComfyUI.git 914894e84ba3cf23011d29307f9b5b9c28f9768b \
     && git checkout --detach FETCH_HEAD && rm -rf .git \
-    && printf 'torch==2.9.1\ntorchvision==0.24.1\ntorchaudio==2.9.1\n' >/tmp/cuda-constraints \
+    && printf 'torch==2.9.1\ntorchvision==0.24.1\ntorchaudio==2.9.1\nopencv-python-headless<0\nopencv-contrib-python<0\nopencv-contrib-python-headless<0\n' >/tmp/cuda-constraints \
     && pip install --no-compile -c /tmp/cuda-constraints -r requirements.txt && pip check \
     && python -c 'import torch, torchvision, spandrel, transformers, PIL, safetensors; assert torch.version.cuda == "13.0"'
 RUN --mount=type=bind,source=scripts/install_packs.py,target=/tmp/install_packs.py \
     --mount=type=bind,source=manifest/packs.json,target=/tmp/packs.json \
+    --mount=type=bind,source=scripts/check_pack_runtime.py,target=/tmp/check_pack_runtime.py \
     python /tmp/install_packs.py \
     && pip install --no-compile -c /tmp/cuda-constraints -r /tmp/pack-requirements.txt setuptools wheel \
     && SAM2_BUILD_CUDA=0 SAM2_BUILD_ALLOW_ERRORS=0 pip install --no-compile --no-build-isolation -c /tmp/cuda-constraints 'sam-2 @ git+https://github.com/facebookresearch/sam2@2b90b9f5ceec907a1c18123530e92e794ad901a4' \
     && pip check \
-    && python -c 'import cv2, numpy, segment_anything, sam2, piexif, numba, onnxruntime, diffusers, peft, rotary_embedding_torch; from importlib.metadata import version, packages_distributions; assert version("sam-2") == "1.0"; assert packages_distributions()["cv2"] == ["opencv-python"]; assert cv2.dilate(numpy.ones((3,3),dtype=numpy.uint8),numpy.ones((1,1),dtype=numpy.uint8)).sum()==9'
+    && python /tmp/check_pack_runtime.py
 RUN python3 -m venv /opt/jupyter && /opt/jupyter/bin/pip install --no-compile jupyterlab==4.6.5 jupyter-server==2.21.1 && /opt/jupyter/bin/pip check
 RUN --mount=type=bind,source=scripts/patch_frontend.py,target=/tmp/patch_frontend.py python /tmp/patch_frontend.py
 COPY --from=gateway /usr/bin/caddy /usr/local/bin/caddy

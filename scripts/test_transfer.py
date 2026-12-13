@@ -3,10 +3,13 @@ import asyncio
 import contextlib
 import hashlib
 import io
+import json
 import os
 from pathlib import Path
 import struct
 import tempfile
+import sys
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 from aiohttp import web, ClientSession
@@ -72,6 +75,64 @@ class Transfers(unittest.IsolatedAsyncioTestCase):
         await self.client.close();await self.server.cleanup();self.tmp.cleanup()
     async def run_transfer(self):
         await m.locked(self.client,self.asset,self.dest,self.stage)
+    async def test_main_installs_private_character_alongside_fixed_lora(self):
+        base = "https://huggingface.co/fixture/private/resolve/"
+        name = "extra-character.safetensors"
+        revision = "a"*40
+        private = base+revision+"/"+name
+        fixed_name = "loras/krea2/gr33n_KoO_000002250.safetensors"
+        fixed_url = "https://huggingface.co/fixture/fixed/resolve/"+revision+"/gr33n.safetensors"
+        cdn = "https://fixture-cdn.example/a"
+        digest = self.asset["sha256"]
+        seen = []
+        case = self
+
+        class Hub:
+            @contextlib.asynccontextmanager
+            async def head(self,url,**kw):
+                case.assertEqual(url,base+"main/"+name)
+                case.assertEqual(kw["headers"]["Authorization"],"Bearer fixture-hf-token")
+                case.assertFalse(kw["allow_redirects"])
+                yield SimpleNamespace(status=302,headers={
+                    "X-Repo-Commit":revision, "X-Linked-Etag":digest, "X-Linked-Size":str(len(case.raw))})
+
+            @contextlib.asynccontextmanager
+            async def get(self,url,**kw):
+                seen.append(url)
+                if url in (private,fixed_url):
+                    case.assertEqual(kw["headers"]["Authorization"],"Bearer fixture-hf-token")
+                    yield SimpleNamespace(status=302,headers={"Location":cdn})
+                else:
+                    case.assertEqual(url,cdn)
+                    case.assertNotIn("Authorization",kw["headers"])
+                    async with case.client.get(case.url+"/a",**kw) as response:
+                        yield response
+
+        @contextlib.asynccontextmanager
+        async def session(**kw):
+            try:
+                yield Hub()
+            finally:
+                await kw["connector"].close()
+
+        manifest = self.root/"assets.json"
+        manifest.write_text(json.dumps([{**self.asset, "destination":fixed_name,"urls":[fixed_url]}]))
+        with contextlib.ExitStack() as stack:
+            stack.enter_context(patch.dict(os.environ,{
+                "COMFYUI_ROOT":str(self.root),"HF_TOKEN":"fixture-hf-token","CHARACTER_LORA_URL":base+"main/"+name
+            },clear=True))
+            stack.enter_context(patch.object(m,"MANIFEST",manifest))
+            stack.enter_context(patch.object(m.aiohttp,"ClientSession",session))
+            if os.name == "nt":
+                stack.enter_context(patch.dict(sys.modules,{"fcntl":SimpleNamespace(flock=lambda *_:None, LOCK_EX=1)}))
+            await m.main()
+        character = "loras/character/"+name
+        for destination in (fixed_name,character):
+            self.assertEqual((self.root/"models"/destination).read_bytes(),self.raw)
+        self.assertEqual(json.loads((self.root/".model-staging/character-selection.json").read_text()),character)
+        self.assertIn(private,seen)
+        self.assertIn(fixed_url,seen)
+
     async def test_deferred_probe_before_publication(self):
         self.asset['range_check']='requires_pod_auth'
         self.actions=['reject','reject']

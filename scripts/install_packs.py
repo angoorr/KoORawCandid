@@ -51,7 +51,10 @@ def install_packs(packs, root=ROOT, archive=get_archive):
     discarded = {"opencv-python-headless", "git+https://github.com/facebookresearch/sam2",
                  "sam2 @ git+https://github.com/facebookresearch/sam2", "res4lyf"}
     requirements.difference_update(discarded)
-    requirements.update({"opencv-python==4.13.0.92", "rembg==2.0.76", "numba==0.63.1",
+    # The Essentials Remover call works with this version. Newer releases
+    # introduce Albumentations, which brings in a second cv2 distribution.
+    requirements.update({"transparent-background==1.2.12", "opencv-python==4.13.0.92",
+                         "rembg==2.0.76", "numba==0.63.1",
                          "numpy==2.3.5", "diffusers==0.36.0", "peft==0.18.1"})
     for raw in requirements:
         Requirement(raw)

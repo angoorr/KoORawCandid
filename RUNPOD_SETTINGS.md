@@ -16,8 +16,8 @@
 | `JUPYTER_PASSWORD` | Required. Bind a strong RunPod secret such as `{{ RUNPOD_SECRET_JupyterPassword }}`. It becomes the Jupyter login token. |
 | `COMFYUI_PASSWORD` | Bind a separate strong RunPod secret such as `{{ RUNPOD_SECRET_ComfyPassword }}`. ComfyUI username is `admin`. Use a URL-safe secret 32–64 characters long. |
 | `COMFYUI_PUBLIC` | Leave blank for protected ComfyUI. Set `1` and omit the ComfyUI password if you want the passwordless blue-link landing page. Anyone with the proxy URL can then use the editor and its API. JupyterLab still requires authentication. |
-| `CHARACTER_LORA_URL` | Leave blank for the shipped graph. GR33N is built into the manifest. Set this only for an additional character. |
-| `HF_TOKEN` | Leave blank for public sources. Bind a read token with access to the private HF character repository when needed. |
+| `CHARACTER_LORA_URL` | Leave blank for the shipped graph. GR33N is built into the manifest. For an additional character use the direct Hugging Face file URL, for example `https://huggingface.co/<owner>/<repo>/resolve/main/<filename>.safetensors`. |
+| `HF_TOKEN` | Leave blank for public sources. For a private character, bind a RunPod secret such as `{{ RUNPOD_SECRET_HuggingFaceRead }}` with read access to that repository. |
 | `CHARACTER_LORA_FILENAME` / `CHARACTER_LORA_SHA256` | Leave blank for ordinary HF /resolve/ links with the correct basename. A trusted SHA-256 is required for a non-HF character URL. |
 | `INSTALL_SEEDVR2` | Leave blank for the saved bypassed branch or set `1` to install its exact FP16 model and VAE. |
 | `CIVITAI_TOKEN` | Optional. A secret with access to file 3062944 enables the Ultra Real V2 LoRA in the disconnected alternate loader. Leave blank for the standard generation route. |

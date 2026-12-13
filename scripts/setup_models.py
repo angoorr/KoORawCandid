@@ -15,6 +15,8 @@ from urllib.parse import quote, unquote, urljoin, urlsplit
 
 import aiohttp
 
+MANIFEST = Path("/usr/local/share/runpod/assets.lock.json")
+
 WINDOW = 25
 RATE = 2_000_000
 INTERVAL = 5
@@ -328,7 +330,7 @@ def enabled_assets(assets, env):
 
 async def main():
     root = Path(os.environ["COMFYUI_ROOT"])
-    manifest = json.loads(Path("/usr/local/share/runpod/assets.lock.json").read_text())
+    manifest = json.loads(MANIFEST.read_text())
     assets = enabled_assets(manifest, os.environ)
     fixed = {asset["destination"]: asset["sha256"] for asset in assets}
     for asset in manifest:
