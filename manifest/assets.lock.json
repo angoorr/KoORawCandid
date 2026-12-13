@@ -1,0 +1,181 @@
+[
+  {
+    "id": "convrot",
+    "nodes": [
+      1334
+    ],
+    "destination": "diffusion_models/Krea2-Raw-int8-ConvRot.safetensors",
+    "bytes": 14132232424,
+    "sha256": "b45574f1098f713ab03318310141b582757220207757327165c3cc4515e7972c",
+    "urls": [
+      "https://huggingface.co/lilcheaty/Krea2-INT8-ConvRot/resolve/030fc9dbc25471dabf5faf67edc1a7631225cb43/Krea2-Raw-int8-ConvRot.safetensors"
+    ],
+    "identity_source": "https://huggingface.co/lilcheaty/Krea2-INT8-ConvRot",
+    "range_check": "206 exact byte 1"
+  },
+  {
+    "id": "encoder",
+    "nodes": [
+      1331
+    ],
+    "destination": "text_encoders/qwen3-vl-4b-heretic.safetensors",
+    "bytes": 8875713408,
+    "sha256": "3fba9f5a2059c719da105bcb510b9df0450bddde52d96968c607802c9d86f9ce",
+    "urls": [
+      "https://huggingface.co/DreamFast/Qwen3-VL-4b-Heretic-ComfyUI/resolve/c5bd34e940564e4b5b64286694d72f47f429c126/qwen3-vl-4b-heretic.safetensors"
+    ],
+    "identity_source": "https://huggingface.co/DreamFast/Qwen3-VL-4b-Heretic-ComfyUI",
+    "range_check": "206 exact byte 1"
+  },
+  {
+    "id": "vae",
+    "nodes": [
+      1330
+    ],
+    "destination": "vae/Wan2_1_VAE_fp32.safetensors",
+    "bytes": 507591244,
+    "sha256": "fd1531e31cdd20af005a9fb66e69afe4ea481a6db9b07cd889ece2e1ca2e67b9",
+    "urls": [
+      "https://huggingface.co/Kijai/WanVideo_comfy/resolve/8260d429d19fd7a72304cad059160b95d843913f/Wan2_1_VAE_fp32.safetensors"
+    ],
+    "identity_source": "https://huggingface.co/Kijai/WanVideo_comfy",
+    "range_check": "206 exact byte 1"
+  },
+  {
+    "id": "nicegirls",
+    "nodes": [
+      1353
+    ],
+    "destination": "loras/krea2/realism/nicegirls_krea2.safetensors",
+    "bytes": 114324736,
+    "sha256": "25847a032823dbd634e5b9f79866319b174557bce753367e4a08fddfea7eb57b",
+    "urls": [
+      "https://huggingface.co/benjamin-paine/experiments/resolve/a7ffae99848f810b846403538a0b06accca50a3a/nicegirls_krea2.safetensors"
+    ],
+    "identity_source": "https://huggingface.co/benjamin-paine/experiments",
+    "range_check": "206 exact byte 1"
+  },
+  {
+    "id": "canon",
+    "nodes": [
+      1353,
+      1333
+    ],
+    "destination": "loras/krea2/realism/canon_krea2.safetensors",
+    "bytes": 114324728,
+    "sha256": "3295dec59ab1195631fe9b3dd3493ba9c1546056da86179cc3119c4b029420ce",
+    "urls": [
+      "https://huggingface.co/Danrisi/Canon_UltraReal/resolve/d382ea4ca59e85e5021a05e0eaacd1262e09278d/canon_krea2.safetensors"
+    ],
+    "identity_source": "https://huggingface.co/Danrisi/Canon_UltraReal",
+    "range_check": "206 exact byte 1"
+  },
+  {
+    "id": "famegrid",
+    "nodes": [
+      1353,
+      1333
+    ],
+    "destination": "loras/krea2/kreabase/Famegrid Standard Krea 2.safetensors",
+    "bytes": 228587744,
+    "sha256": "40ce4ebd8af41f985ef7ff0b15c4989eacec155b9975c9649dbce00ba31fed46",
+    "urls": [
+      "https://huggingface.co/p3cyc/KREA2/resolve/634e9c9ac5a8cf9cb1a12da44d2c0f355d1e99ec/Famegrid%20Standard%20Krea%202.safetensors"
+    ],
+    "identity_source": "https://huggingface.co/p3cyc/KREA2",
+    "range_check": "206 exact byte 1",
+    "saved_off": true
+  },
+  {
+    "id": "realism",
+    "nodes": [
+      1353
+    ],
+    "destination": "loras/krea2/realism/realism_engine_krea2_v2.safetensors",
+    "bytes": 1562410296,
+    "sha256": "1815c6ac01216ad62f8dd17edab7c1fd31edf16c1b11434317123bae60e33257",
+    "urls": [
+      "https://huggingface.co/RazzzHF/realism_engine_krea2/resolve/078619d236b5ac064493c914b3fa8c866f382d99/realism_engine_krea2_v2.safetensors"
+    ],
+    "identity_source": "https://huggingface.co/RazzzHF/realism_engine_krea2",
+    "range_check": "206 exact byte 1"
+  },
+  {
+    "id": "turbo",
+    "nodes": [
+      1353,
+      1333
+    ],
+    "destination": "loras/krea2/kreabase/krea2_turbo_lora_rank_64_bf16.safetensors",
+    "bytes": 469423778,
+    "sha256": "db8c5bae0a415d448da9d842111d6e51f7d32e47143a3118eb267e5c4773de87",
+    "urls": [
+      "https://huggingface.co/Comfy-Org/Krea-2/resolve/588feaf955b08b9ac4723eeb751752ab045dba71/loras/krea2_turbo_lora_rank_64_bf16.safetensors"
+    ],
+    "identity_source": "https://huggingface.co/Comfy-Org/Krea-2",
+    "range_check": "206 exact byte 1"
+  },
+  {
+    "id": "gr33n",
+    "nodes": [
+      1353,
+      1333
+    ],
+    "destination": "loras/krea2/gr33n_KoO_000002250.safetensors",
+    "bytes": 228587760,
+    "sha256": "423e5fc7b17dbabab5b9ad81827cd9464e70f783c7f5730b900a4501b7ccac37",
+    "urls": [
+      "https://huggingface.co/angoorr/Greenry-lora-krea2/resolve/da1a3696dac81d7049e41c0081a2d75e5a0c8ff1/gr33n_KoO_000002250.safetensors"
+    ],
+    "identity_source": "https://huggingface.co/angoorr/Greenry-lora-krea2",
+    "range_check": "206 exact byte 1"
+  },
+  {
+    "id": "seed_dit",
+    "nodes": [
+      560,
+      1340
+    ],
+    "destination": "SEEDVR2/seedvr2_ema_7b_fp16.safetensors",
+    "bytes": 16479334424,
+    "sha256": "7b8241aa957606ab6cfb66edabc96d43234f9819c5392b44d2492d9f0b0bbe4a",
+    "urls": [
+      "https://huggingface.co/numz/SeedVR2_comfyUI/resolve/09ced71023636e9bc8cdf9cdecfb2625d1e691e8/seedvr2_ema_7b_fp16.safetensors"
+    ],
+    "identity_source": "https://huggingface.co/numz/SeedVR2_comfyUI",
+    "range_check": "206 exact byte 1",
+    "enable_env": "INSTALL_SEEDVR2"
+  },
+  {
+    "id": "seed_vae",
+    "nodes": [
+      146,
+      1340
+    ],
+    "destination": "SEEDVR2/ema_vae_fp16.safetensors",
+    "bytes": 501324814,
+    "sha256": "20678548f420d98d26f11442d3528f8b8c94e57ee046ef93dbb7633da8612ca1",
+    "urls": [
+      "https://huggingface.co/numz/SeedVR2_comfyUI/resolve/09ced71023636e9bc8cdf9cdecfb2625d1e691e8/ema_vae_fp16.safetensors"
+    ],
+    "identity_source": "https://huggingface.co/numz/SeedVR2_comfyUI",
+    "range_check": "206 exact byte 1",
+    "enable_env": "INSTALL_SEEDVR2"
+  },
+  {
+    "id": "ultra_real",
+    "nodes": [
+      1333
+    ],
+    "destination": "loras/krea2/realism/ultra_real_krea2_v2.safetensors",
+    "bytes": 228588904,
+    "sha256": "233a8b1df4b3387f9f2bedaa2099d0e14cc946d1105f732de2a8600310b86f07",
+    "urls": [
+      "https://civitai.com/api/download/models/3182356?fileId=3062944"
+    ],
+    "requires_token": "CIVITAI_TOKEN",
+    "primary_token": "CIVITAI_TOKEN",
+    "identity_source": "https://civitai.red/api/v1/model-versions/3182356",
+    "range_check": "requires_pod_auth"
+  }
+]

@@ -1,0 +1,306 @@
+[
+  {
+    "graph": "root",
+    "id": 1327,
+    "type": "ClownOptions_DetailBoost_Beta",
+    "mode": 0,
+    "pack": "res4lyf",
+    "kind": "backend"
+  },
+  {
+    "graph": "root",
+    "id": 1329,
+    "type": "NKDSigmasCurve",
+    "mode": 4,
+    "pack": "nkd-sigmas-curve",
+    "kind": "backend"
+  },
+  {
+    "graph": "root",
+    "id": 1330,
+    "type": "VAELoader",
+    "mode": 0,
+    "pack": "ComfyUI",
+    "kind": "backend"
+  },
+  {
+    "graph": "root",
+    "id": 1337,
+    "type": "KoOResolutionNext",
+    "mode": 0,
+    "pack": "koo-nodes-pack",
+    "kind": "backend"
+  },
+  {
+    "graph": "root",
+    "id": 1340,
+    "type": "6d87a799-d51c-427e-a77a-60e2d151e97f",
+    "mode": 4,
+    "pack": "ComfyUI",
+    "kind": "subgraph"
+  },
+  {
+    "graph": "root",
+    "id": 1341,
+    "type": "SaveImage",
+    "mode": 4,
+    "pack": "ComfyUI",
+    "kind": "backend"
+  },
+  {
+    "graph": "root",
+    "id": 1342,
+    "type": "VAEDecode",
+    "mode": 0,
+    "pack": "ComfyUI",
+    "kind": "backend"
+  },
+  {
+    "graph": "root",
+    "id": 1343,
+    "type": "Context (rgthree)",
+    "mode": 0,
+    "pack": "rgthree-comfy",
+    "kind": "backend"
+  },
+  {
+    "graph": "root",
+    "id": 1345,
+    "type": "ImpactInt",
+    "mode": 4,
+    "pack": "comfyui-impact-pack",
+    "kind": "backend"
+  },
+  {
+    "graph": "root",
+    "id": 1347,
+    "type": "GetNode",
+    "mode": 0,
+    "pack": "comfyui-kjnodes",
+    "kind": "frontend"
+  },
+  {
+    "graph": "root",
+    "id": 1348,
+    "type": "ConditioningZeroOut",
+    "mode": 0,
+    "pack": "ComfyUI",
+    "kind": "backend"
+  },
+  {
+    "graph": "root",
+    "id": 1332,
+    "type": "ModelSamplingAuraFlow",
+    "mode": 0,
+    "pack": "ComfyUI",
+    "kind": "backend"
+  },
+  {
+    "graph": "root",
+    "id": 1346,
+    "type": "SetNode",
+    "mode": 0,
+    "pack": "comfyui-kjnodes",
+    "kind": "frontend"
+  },
+  {
+    "graph": "root",
+    "id": 1331,
+    "type": "CLIPLoader",
+    "mode": 0,
+    "pack": "ComfyUI",
+    "kind": "backend"
+  },
+  {
+    "graph": "root",
+    "id": 1335,
+    "type": "ClownsharKSampler_Beta",
+    "mode": 0,
+    "pack": "res4lyf",
+    "kind": "backend"
+  },
+  {
+    "graph": "root",
+    "id": 1334,
+    "type": "UNETLoader",
+    "mode": 0,
+    "pack": "ComfyUI",
+    "kind": "backend"
+  },
+  {
+    "graph": "root",
+    "id": 1333,
+    "type": "Power Lora Loader (rgthree)",
+    "mode": 4,
+    "pack": "rgthree-comfy",
+    "kind": "backend"
+  },
+  {
+    "graph": "root",
+    "id": 1336,
+    "type": "ClownsharkChainsampler_Beta",
+    "mode": 0,
+    "pack": "res4lyf",
+    "kind": "backend"
+  },
+  {
+    "graph": "root",
+    "id": 1350,
+    "type": "Image Comparer (rgthree)",
+    "mode": 4,
+    "pack": "rgthree-comfy",
+    "kind": "backend"
+  },
+  {
+    "graph": "root",
+    "id": 1352,
+    "type": "KoOFinisher",
+    "mode": 0,
+    "pack": "koo-nodes-pack",
+    "kind": "backend"
+  },
+  {
+    "graph": "root",
+    "id": 1349,
+    "type": "VAEDecode",
+    "mode": 0,
+    "pack": "ComfyUI",
+    "kind": "backend"
+  },
+  {
+    "graph": "root",
+    "id": 1351,
+    "type": "KoOWorkflowPresetManager",
+    "mode": 0,
+    "pack": "koo-nodes-pack",
+    "kind": "backend"
+  },
+  {
+    "graph": "root",
+    "id": 1339,
+    "type": "SaveImage",
+    "mode": 0,
+    "pack": "ComfyUI",
+    "kind": "backend"
+  },
+  {
+    "graph": "root",
+    "id": 1353,
+    "type": "Power Lora Loader (rgthree)",
+    "mode": 0,
+    "pack": "rgthree-comfy",
+    "kind": "backend"
+  },
+  {
+    "graph": "root",
+    "id": 1338,
+    "type": "CLIPTextEncode",
+    "mode": 0,
+    "pack": "ComfyUI",
+    "kind": "backend"
+  },
+  {
+    "graph": "SVR2 Upscale",
+    "id": 145,
+    "type": "GetImageSize+",
+    "mode": 0,
+    "pack": "comfyui_essentials",
+    "kind": "backend"
+  },
+  {
+    "graph": "SVR2 Upscale",
+    "id": 146,
+    "type": "SeedVR2LoadVAEModel",
+    "mode": 0,
+    "pack": "seedvr2_videoupscaler",
+    "kind": "backend"
+  },
+  {
+    "graph": "SVR2 Upscale",
+    "id": 558,
+    "type": "ImageScaleBy",
+    "mode": 0,
+    "pack": "ComfyUI",
+    "kind": "backend"
+  },
+  {
+    "graph": "SVR2 Upscale",
+    "id": 559,
+    "type": "ImageResize+",
+    "mode": 0,
+    "pack": "comfyui_essentials",
+    "kind": "backend"
+  },
+  {
+    "graph": "SVR2 Upscale",
+    "id": 151,
+    "type": "SeedVR2VideoUpscaler",
+    "mode": 0,
+    "pack": "seedvr2_videoupscaler",
+    "kind": "backend"
+  },
+  {
+    "graph": "SVR2 Upscale",
+    "id": 560,
+    "type": "SeedVR2LoadDiTModel",
+    "mode": 0,
+    "pack": "seedvr2_videoupscaler",
+    "kind": "backend"
+  },
+  {
+    "graph": "SVR2 Upscale",
+    "id": 561,
+    "type": "ImageResizeKJv2",
+    "mode": 0,
+    "pack": "comfyui-kjnodes",
+    "kind": "backend"
+  },
+  {
+    "graph": "SVR2 Upscale",
+    "id": 156,
+    "type": "TTP_Image_Tile_Batch",
+    "mode": 0,
+    "pack": "comfyui_ttp_toolset",
+    "kind": "backend"
+  },
+  {
+    "graph": "SVR2 Upscale",
+    "id": 562,
+    "type": "ImageScaleBy",
+    "mode": 0,
+    "pack": "ComfyUI",
+    "kind": "backend"
+  },
+  {
+    "graph": "SVR2 Upscale",
+    "id": 149,
+    "type": "TTP_Image_Assy",
+    "mode": 0,
+    "pack": "comfyui_ttp_toolset",
+    "kind": "backend"
+  },
+  {
+    "graph": "SVR2 Upscale",
+    "id": 148,
+    "type": "easy convertAnything",
+    "mode": 0,
+    "pack": "comfyui-easy-use",
+    "kind": "backend"
+  },
+  {
+    "graph": "SVR2 Upscale",
+    "id": 563,
+    "type": "TTP_Tile_image_size",
+    "mode": 0,
+    "pack": "comfyui_ttp_toolset",
+    "kind": "backend"
+  },
+  {
+    "graph": "SVR2 Upscale",
+    "id": 564,
+    "type": "GetImageSize+",
+    "mode": 0,
+    "pack": "comfyui_essentials",
+    "kind": "backend"
+  }
+]
